@@ -1,7 +1,7 @@
 url: $RELAY_SB2_URL/health
 status: up
 code: 200
-responseTime: 261
-lastUpdated: 2026-12-08T20:18:28.584Z
+responseTime: 112
+lastUpdated: 2026-12-08T20:45:16.184Z
 startTime: 2026-12-08T20:00:46.302Z
 generator: Upptime <https://github.com/upptime/upptime>
