@@ -7,7 +7,7 @@ secrets:
   - SUPABASE_1_KEY
   - SUPABASE_2_URL
   - SUPABASE_2_KEY
-  - LEAK_TEST_URL
+  - BLOG_URL
   - NOTIFICATION_TELEGRAM
   - NOTIFICATION_TELEGRAM_BOT_KEY
   - NOTIFICATION_TELEGRAM_CHAT_ID
@@ -29,9 +29,9 @@ sites:
       - "apikey: $SUPABASE_2_KEY"
       - "Content-Type: application/json"
     body: "{}"
-  - name: Leak test
-    slug: leak-test
-    url: $LEAK_TEST_URL
+  - name: Blog
+    slug: blog
+    url: $BLOG_URL
 
 status-website:
   baseUrl: /hxh-uptime
