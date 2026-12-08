@@ -4,19 +4,19 @@
     "url": "$SUPABASE_1_URL/rest/v1/rpc/keepalive",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "supabase-1",
-    "status": "down",
-    "uptime": "23.40%",
-    "uptimeDay": "23.40%",
-    "uptimeWeek": "23.40%",
-    "uptimeMonth": "23.40%",
-    "uptimeYear": "23.40%",
-    "time": 0,
-    "timeDay": 0,
-    "timeWeek": 0,
-    "timeMonth": 0,
-    "timeYear": 0,
+    "status": "up",
+    "uptime": "13.46%",
+    "uptimeDay": "13.46%",
+    "uptimeWeek": "13.46%",
+    "uptimeMonth": "13.46%",
+    "uptimeYear": "13.46%",
+    "time": 973,
+    "timeDay": 973,
+    "timeWeek": 973,
+    "timeMonth": 973,
+    "timeYear": 973,
     "dailyMinutesDown": {
-      "2026-12-08": 1
+      "2026-12-08": 4
     }
   },
   {
@@ -24,19 +24,19 @@
     "url": "$SUPABASE_2_URL/rest/v1/rpc/keepalive",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "supabase-2",
-    "status": "down",
-    "uptime": "32.27%",
-    "uptimeDay": "32.27%",
-    "uptimeWeek": "32.27%",
-    "uptimeMonth": "32.27%",
-    "uptimeYear": "32.27%",
-    "time": 0,
-    "timeDay": 0,
-    "timeWeek": 0,
-    "timeMonth": 0,
-    "timeYear": 0,
+    "status": "up",
+    "uptime": "12.64%",
+    "uptimeDay": "12.64%",
+    "uptimeWeek": "12.64%",
+    "uptimeMonth": "12.64%",
+    "uptimeYear": "12.64%",
+    "time": 895,
+    "timeDay": 895,
+    "timeWeek": 895,
+    "timeMonth": 895,
+    "timeYear": 895,
     "dailyMinutesDown": {
-      "2026-12-08": 0
+      "2026-12-08": 3
     }
   },
   {
@@ -45,18 +45,18 @@
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "leak-test",
     "status": "down",
-    "uptime": "51.06%",
-    "uptimeDay": "51.06%",
-    "uptimeWeek": "51.06%",
-    "uptimeMonth": "51.06%",
-    "uptimeYear": "51.06%",
+    "uptime": "5.42%",
+    "uptimeDay": "5.42%",
+    "uptimeWeek": "5.42%",
+    "uptimeMonth": "5.42%",
+    "uptimeYear": "5.42%",
     "time": 0,
     "timeDay": 0,
     "timeWeek": 0,
     "timeMonth": 0,
     "timeYear": 0,
     "dailyMinutesDown": {
-      "2026-12-08": 0
+      "2026-12-08": 3
     }
   }
 ]
