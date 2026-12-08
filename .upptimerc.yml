@@ -13,6 +13,8 @@ secrets:
   - RELAY_SB1_URL
   - RELAY_SB2_URL
   - RELAY_CFC_URL
+  - RELAY_CLOADY_URL
+  - VIDEO_URL
   - NOTIFICATION_TELEGRAM
   - NOTIFICATION_TELEGRAM_BOT_KEY
   - NOTIFICATION_TELEGRAM_CHAT_ID
@@ -52,6 +54,12 @@ sites:
   - name: Relay CF C
     slug: relay-cf-c
     url: $RELAY_CFC_URL/health
+  - name: Relay Cloady
+    slug: relay-cloady
+    url: $RELAY_CLOADY_URL/health
+  - name: Video domain
+    slug: video
+    url: $VIDEO_URL/video/sample60/index.m3u8
 
 status-website:
   baseUrl: /hxh-uptime
