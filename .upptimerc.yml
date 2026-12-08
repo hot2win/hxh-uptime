@@ -9,6 +9,10 @@ secrets:
   - SUPABASE_2_KEY
   - BLOG_URL
   - OPENLIST_URL
+  - RELAY_VERCEL_URL
+  - RELAY_SB1_URL
+  - RELAY_SB2_URL
+  - RELAY_CFC_URL
   - NOTIFICATION_TELEGRAM
   - NOTIFICATION_TELEGRAM_BOT_KEY
   - NOTIFICATION_TELEGRAM_CHAT_ID
@@ -36,6 +40,18 @@ sites:
   - name: OpenList
     slug: openlist
     url: $OPENLIST_URL/api/public/settings
+  - name: Relay Vercel
+    slug: relay-vercel
+    url: $RELAY_VERCEL_URL/health
+  - name: Relay Supabase 1
+    slug: relay-supabase-1
+    url: $RELAY_SB1_URL/health
+  - name: Relay Supabase 2
+    slug: relay-supabase-2
+    url: $RELAY_SB2_URL/health
+  - name: Relay CF C
+    slug: relay-cf-c
+    url: $RELAY_CFC_URL/health
 
 status-website:
   baseUrl: /hxh-uptime
