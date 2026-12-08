@@ -5,19 +5,17 @@
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "supabase-1",
     "status": "up",
-    "uptime": "13.46%",
-    "uptimeDay": "13.46%",
-    "uptimeWeek": "13.46%",
-    "uptimeMonth": "13.46%",
-    "uptimeYear": "13.46%",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
     "time": 973,
     "timeDay": 973,
     "timeWeek": 973,
     "timeMonth": 973,
     "timeYear": 973,
-    "dailyMinutesDown": {
-      "2026-12-08": 4
-    }
+    "dailyMinutesDown": {}
   },
   {
     "name": "Supabase 2",
@@ -25,38 +23,36 @@
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "supabase-2",
     "status": "up",
-    "uptime": "12.64%",
-    "uptimeDay": "12.64%",
-    "uptimeWeek": "12.64%",
-    "uptimeMonth": "12.64%",
-    "uptimeYear": "12.64%",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
     "time": 895,
     "timeDay": 895,
     "timeWeek": 895,
     "timeMonth": 895,
     "timeYear": 895,
-    "dailyMinutesDown": {
-      "2026-12-08": 3
-    }
+    "dailyMinutesDown": {}
   },
   {
     "name": "Leak test",
     "url": "$LEAK_TEST_URL",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "leak-test",
-    "status": "down",
-    "uptime": "5.42%",
-    "uptimeDay": "5.42%",
-    "uptimeWeek": "5.42%",
-    "uptimeMonth": "5.42%",
-    "uptimeYear": "5.42%",
-    "time": 0,
-    "timeDay": 0,
-    "timeWeek": 0,
-    "timeMonth": 0,
-    "timeYear": 0,
+    "status": "up",
+    "uptime": "5.57%",
+    "uptimeDay": "5.57%",
+    "uptimeWeek": "5.57%",
+    "uptimeMonth": "5.57%",
+    "uptimeYear": "5.57%",
+    "time": 190,
+    "timeDay": 190,
+    "timeWeek": 190,
+    "timeMonth": 190,
+    "timeYear": 190,
     "dailyMinutesDown": {
-      "2026-12-08": 3
+      "2026-12-08": 5
     }
   }
 ]
