@@ -8,6 +8,7 @@ secrets:
   - SUPABASE_2_URL
   - SUPABASE_2_KEY
   - BLOG_URL
+  - OPENLIST_URL
   - NOTIFICATION_TELEGRAM
   - NOTIFICATION_TELEGRAM_BOT_KEY
   - NOTIFICATION_TELEGRAM_CHAT_ID
@@ -32,6 +33,9 @@ sites:
   - name: Blog
     slug: blog
     url: $BLOG_URL
+  - name: OpenList
+    slug: openlist
+    url: $OPENLIST_URL/api/public/settings
 
 status-website:
   baseUrl: /hxh-uptime
