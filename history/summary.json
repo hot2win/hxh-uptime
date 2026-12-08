@@ -40,19 +40,19 @@
     "url": "$BLOG_URL",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "blog",
-    "status": "down",
-    "uptime": "51.81%",
-    "uptimeDay": "51.81%",
-    "uptimeWeek": "51.81%",
-    "uptimeMonth": "51.81%",
-    "uptimeYear": "51.81%",
-    "time": 0,
-    "timeDay": 0,
-    "timeWeek": 0,
-    "timeMonth": 0,
-    "timeYear": 0,
+    "status": "up",
+    "uptime": "7.21%",
+    "uptimeDay": "7.21%",
+    "uptimeWeek": "7.21%",
+    "uptimeMonth": "7.21%",
+    "uptimeYear": "7.21%",
+    "time": 107,
+    "timeDay": 107,
+    "timeWeek": 107,
+    "timeMonth": 107,
+    "timeYear": 107,
     "dailyMinutesDown": {
-      "2026-12-08": 0
+      "2026-12-08": 4
     }
   }
 ]
