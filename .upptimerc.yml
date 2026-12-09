@@ -17,6 +17,8 @@ secrets:
   - VIDEO_URL
   - IMGBED_URL
   - POST_BOT_URL
+  - RELAY_WAIFLY_URL
+  - GPTLOAD_URL
   - NOTIFICATION_TELEGRAM
   - NOTIFICATION_TELEGRAM_BOT_KEY
   - NOTIFICATION_TELEGRAM_CHAT_ID
@@ -68,6 +70,12 @@ sites:
   - name: Post bot
     slug: post-bot
     url: $POST_BOT_URL/health
+  - name: 中继Waifly
+    slug: relay-waifly
+    url: $RELAY_WAIFLY_URL/health
+  - name: 钥匙池 GPT-Load
+    slug: gpt-load
+    url: $GPTLOAD_URL/health
 
 status-website:
   baseUrl: /hxh-uptime
