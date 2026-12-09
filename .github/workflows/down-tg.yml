@@ -1,0 +1,35 @@
+# 服务挂掉 → Telegram 中文一则（Upptime 开 status 单时）。恢复、留言、关单一律不发。一张单只发一次。
+# 测试：repo 变量 TG_DRY=1 或手动跑（dry 默认 1）只印不发。
+name: down-tg
+on:
+  issues: { types: [opened] }
+  workflow_dispatch:
+    inputs:
+      title: { default: "🛑 Video domain is down" }
+      dry: { default: "1" }
+concurrency: { group: "down-tg-${{ github.event.issue.number || 'manual' }}", cancel-in-progress: false }
+permissions: { issues: read }
+jobs:
+  tg:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.labels.*.name, 'status')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          BOT: ${{ secrets.NOTIFICATION_TELEGRAM_BOT_KEY }}
+          CHAT: ${{ secrets.NOTIFICATION_TELEGRAM_CHAT_ID }}
+          T: ${{ github.event.issue.title || inputs.title }}
+          U: ${{ github.event.issue.html_url || 'https://github.com/hot2win/hxh-uptime/issues' }}
+          DRY: ${{ inputs.dry || vars.TG_DRY }}
+        run: |
+          n=$(printf %s "$T" | sed -E 's/^[^A-Za-z]*//; s/ (is down|has degraded performance).*$//')
+          case "$n" in
+            "Supabase 1") c="资料库 Supabase 1";; "Supabase 2") c="资料库 Supabase 2";; Blog) c="博客正式站";; OpenList) c="OpenList 网盘";;
+            "Relay Vercel") c="中继 Vercel";; "Relay Supabase 1") c="中继 Supabase 1";; "Relay Supabase 2") c="中继 Supabase 2";; "Relay CF C") c="中继 CF C";;
+            "Relay Cloady") c="中继 Cloady";; "Video domain") c="视频网域";; "ImgBed (/tg)") c="图床 ImgBed";; "Post bot") c="审稿机器人";; *) c="$n";;
+          esac
+          case "$T" in *degraded*) w="变慢";; *) w="挂了";; esac
+          jq -n --arg chat "$CHAT" --arg t "🛑 ${c}｜${w}｜要，先看一下（恢复不另通知）" --arg u "$U" \
+            '{chat_id:$chat,text:$t,reply_markup:{inline_keyboard:[[{text:"看详情",url:$u},{text:"打开看板",web_app:{url:"https://hxh-panel.pages.dev/tg/"}}]]}}' > m.json
+          if [ "$DRY" = 1 ]; then echo "TG_DRY=1：不发 Telegram，内容如下："; jq -c . m.json; exit 0; fi
+          curl -s "https://api.telegram.org/bot$BOT/sendMessage" -H 'content-type: application/json' -d @m.json | jq -c '{ok,message_id:.result.message_id,description}'

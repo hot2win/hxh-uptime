@@ -19,9 +19,7 @@ secrets:
   - POST_BOT_URL
   - RELAY_WAIFLY_URL
   - GPTLOAD_URL
-  - NOTIFICATION_TELEGRAM
-  - NOTIFICATION_TELEGRAM_BOT_KEY
-  - NOTIFICATION_TELEGRAM_CHAT_ID
+  # NOTIFICATION_TELEGRAM* 不再交给 Upptime（它发英文、恢复也发）；挂掉改由 down-tg.yml 发中文一则（2026-12-09 用户定）
 
 sites:
   - name: Supabase 1
