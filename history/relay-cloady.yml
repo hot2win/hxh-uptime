@@ -1,7 +1,7 @@
 url: $RELAY_CLOADY_URL/health
 status: up
 code: 200
-responseTime: 562
-lastUpdated: 2026-12-11T00:02:33.132Z
+responseTime: 300
+lastUpdated: 2026-12-11T23:58:02.732Z
 startTime: 2026-12-08T20:45:16.280Z
 generator: Upptime <https://github.com/upptime/upptime>
