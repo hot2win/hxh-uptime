@@ -19,6 +19,8 @@ secrets:
   - POST_BOT_URL
   - RELAY_WAIFLY_URL
   - A2A_URL
+  - GATE_URL
+  - HXH_API_URL
   # NOTIFICATION_TELEGRAM* 不再交给 Upptime（它发英文、恢复也发）；挂掉改由 down-tg.yml 发中文一则（2026-12-09 用户定）
 
 sites:
@@ -74,6 +76,12 @@ sites:
   - name: 钥匙池 Agent2API
     slug: agent2api
     url: $A2A_URL/health
+  - name: n8n 门口
+    slug: n8n-gate
+    url: $GATE_URL/healthz
+  - name: hxh 小接口
+    slug: hxh-api
+    url: $HXH_API_URL/health
 
 status-website:
   baseUrl: /hxh-uptime
