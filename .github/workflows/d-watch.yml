@@ -39,7 +39,7 @@ jobs:
           }
           down=0
           for i in 1 2 3 4 5; do
-            if one; then down=0; break; fi
+            if ! one; then down=0; break; fi
             down=$i
             [ "$i" -lt 5 ] && sleep 60
           done
@@ -49,3 +49,4 @@ jobs:
           code=$(curl -s -o /tmp/v.json -w '%{http_code}' --max-time 15 -X POST -A "$UA" -H "Authorization: Bearer $VOTE" -H 'content-type: application/json' "$DWATCH_URL/vote" -d "$body" || true)
           echo "交给 F 看守：HTTP $code"
           [ "$code" = "200" ]
+
