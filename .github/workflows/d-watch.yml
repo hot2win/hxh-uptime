@@ -1,0 +1,51 @@
+# D 看守第二道（第 3 批 D挂了F顶，2026-12-13）
+# 第一道在 Cloudflare F 的 hxh-dwatch（每分钟看 D）；这一道放 GitHub，F 一起死或 F 自己看错时还有人看。
+# 只有两道都判定 D 死才切到 F（hxh-dwatch 收到这一票后自己切）。
+# 为什么这一个保留 GitHub 定时、不搬到调度程式：调度程式就在 D 上，D 死了它也跟着死，不能叫它来看 D 自己。跟 Upptime 一样不搬。
+# 放在公开仓库 hxh-uptime：公开仓库的 Actions 不算分钟额度。网址和口令都在 Secret，日志只印状态码。
+name: D 看守第二道
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: d-watch
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 看 D（门口、小接口、调度程式心跳；三样都不通算一分钟不通，连续 5 分钟才投「死」）
+        env:
+          GATE_URL: ${{ secrets.GATE_URL }}
+          HXH_API_URL: ${{ secrets.HXH_API_URL }}
+          READ: ${{ secrets.HXH_READ_TOKEN }}
+          DWATCH_URL: ${{ secrets.DWATCH_URL }}
+          VOTE: ${{ secrets.DWATCH_VOTE_TOKEN }}
+        run: |
+          set -u
+          UA="hxh-uptime-d-watch"
+          one(){
+            g=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -A "$UA" "$GATE_URL/healthz" || true)
+            a=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -A "$UA" "$HXH_API_URL/health" || true)
+            at=$(curl -s --max-time 10 -A "$UA" -H "Authorization: Bearer $READ" "$HXH_API_URL/hosts/current" | jq -r '.last_check_at // empty' 2>/dev/null || true)
+            age=-1; [ -n "$at" ] && age=$(( $(date -u +%s) - $(date -u -d "$at UTC" +%s) ))
+            hb=0; [ "$age" -ge 0 ] && [ "$age" -le 180 ] && hb=1
+            echo "$(TZ=Asia/Tokyo date '+%F %T') 门口 $g、小接口 $a、心跳 ${age} 秒"
+            [ "$g" != "200" ] && [ "$a" != "200" ] && [ "$hb" = "0" ]
+          }
+          down=0
+          for i in 1 2 3 4 5; do
+            if one; then down=0; break; fi
+            down=$i
+            [ "$i" -lt 5 ] && sleep 60
+          done
+          if [ "$down" -ge 5 ]; then dead=true; detail="连续 5 分钟门口、小接口、心跳都不通"; else dead=false; detail="D 通"; fi
+          echo "投票：dead=$dead（$detail）"
+          body=$(jq -nc --argjson d $dead --arg t "$detail" --arg r "${GITHUB_RUN_ID}" '{dead:$d,minutes:5,detail:$t,run:$r}')
+          code=$(curl -s -o /tmp/v.json -w '%{http_code}' --max-time 15 -X POST -A "$UA" -H "Authorization: Bearer $VOTE" -H 'content-type: application/json' "$DWATCH_URL/vote" -d "$body" || true)
+          echo "交给 F 看守：HTTP $code"
+          [ "$code" = "200" ]
