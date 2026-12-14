@@ -29,7 +29,7 @@ jobs:
             "Relay Cloady") c="中继 Cloady";; "Video domain") c="视频网域";; "ImgBed (/tg)") c="图床 ImgBed";; "Post bot") c="审稿机器人";; *) c="$n";;
           esac
           case "$T" in *degraded*) w="变慢";; *) w="挂了";; esac
-          jq -n --arg chat "$CHAT" --arg t "🛑 ${c}｜${w}｜要，先看一下（恢复不另通知）" --arg u "$U" \
+          jq -n --arg chat "$CHAT" --arg t "出了什么事：${c} ${w}"$'\n'"影响什么：$([ "$w" = 变慢 ] && echo 打得开但很慢 || echo 现在打不开或用不了)（恢复时不另外通知）。"$'\n'"要不要你做：叫我（Hark）来查就好；可以先按「打开看板」看是不是已经好了。" --arg u "$U" \
             '{chat_id:$chat,text:$t,reply_markup:{inline_keyboard:[[{text:"看详情",url:$u},{text:"打开看板",web_app:{url:"https://hxh-panel.pages.dev/tg/"}}]]}}' > m.json
           if [ "$DRY" = 1 ]; then echo "TG_DRY=1：不发 Telegram，内容如下："; jq -c . m.json; exit 0; fi
           curl -s "https://api.telegram.org/bot$BOT/sendMessage" -H 'content-type: application/json' -d @m.json | jq -c '{ok,message_id:.result.message_id,description}'
