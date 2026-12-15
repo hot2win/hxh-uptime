@@ -1,12 +1,14 @@
-# 服务挂掉 → Telegram 中文一则（Upptime 开 status 单时）。恢复、留言、关单一律不发。一张单只发一次。
-# 测试：repo 变量 TG_DRY=1 或手动跑（dry 默认 1）只印不发。
+# 服务坏了 → Telegram 🚨 一则（Upptime 开 status 单时）；Upptime 关单（服务恢复）→ ✅「恢复了」一则（只在坏→好时发一次）。留言不发。
+# 讯息只写岗位不写谁（站长 12-16「只写岗位。不写谁」）；排版：第一行图案＋粗体，📌 影响什么、👤 要不要你做，技术细节放 <blockquote expandable>。
+# 测试：repo 变量 TG_DRY=1 或手动跑（dry 默认 1）只印不发；手动跑 kind=up 看恢复那则。
 name: down-tg
 on:
-  issues: { types: [opened] }
+  issues: { types: [opened, closed] }
   workflow_dispatch:
     inputs:
       title: { default: "🛑 Video domain is down" }
       dry: { default: "1" }
+      kind: { default: "down", description: "down＝坏了；up＝恢复了（只测排版）" }
 concurrency: { group: "down-tg-${{ github.event.issue.number || 'manual' }}", cancel-in-progress: false }
 permissions: { issues: read }
 jobs:
@@ -21,6 +23,7 @@ jobs:
           T: ${{ github.event.issue.title || inputs.title }}
           U: ${{ github.event.issue.html_url || 'https://github.com/hot2win/hxh-uptime/issues' }}
           DRY: ${{ inputs.dry || vars.TG_DRY }}
+          KIND: ${{ github.event.action == 'closed' && 'up' || inputs.kind || 'down' }}
         run: |
           n=$(printf %s "$T" | sed -E 's/^[^A-Za-z]*//; s/ (is down|has degraded performance).*$//')
           case "$n" in
@@ -28,8 +31,18 @@ jobs:
             "Relay Vercel") c="中继 Vercel";; "Relay Supabase 1") c="中继 Supabase 1";; "Relay Supabase 2") c="中继 Supabase 2";; "Relay CF C") c="中继 CF C";;
             "Relay Cloady") c="中继 Cloady";; "Video domain") c="视频网域";; "ImgBed (/tg)") c="图床 ImgBed";; "Post bot") c="审稿机器人";; *) c="$n";;
           esac
-          case "$T" in *degraded*) w="变慢";; *) w="挂了";; esac
-          jq -n --arg chat "$CHAT" --arg t "出了什么事：${c} ${w}"$'\n'"影响什么：$([ "$w" = 变慢 ] && echo 打得开但很慢 || echo 现在打不开或用不了)（恢复时不另外通知）。"$'\n'"要不要你做：叫我（Hark）来查就好；可以先按「打开看板」看是不是已经好了。" --arg u "$U" \
-            '{chat_id:$chat,text:$t,reply_markup:{inline_keyboard:[[{text:"看详情",url:$u},{text:"打开看板",web_app:{url:"https://hxh-panel.pages.dev/tg/"}}]]}}' > m.json
+          case "$T" in *degraded*) w="变慢";; *) w="坏了";; esac
+          esc() { printf %s "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
+          ce=$(esc "$c"); te=$(esc "$T"); now=$(TZ=Asia/Tokyo date '+%m-%d %H:%M')
+          if [ "$KIND" = up ]; then
+            t="✅ <b>${ce} 恢复了</b>"$'\n'"📌 影响什么：现在打得开、能用了。"$'\n'"👤 要不要你做：不用你做。"$'\n'"<blockquote expandable>🔧 技术细节"$'\n'"Upptime 关单＝检测恢复正常（东京 ${now}）"$'\n'"原单：${te}"$'\n'"${U}</blockquote>"
+          else
+            [ "$w" = 变慢 ] && imp="打得开，但很慢。" || imp="现在打不开或用不了。"
+            t="🚨 <b>${ce} ${w}</b>"$'\n'"📌 影响什么：${imp}"$'\n'"👤 要不要你做：不用你做，已交给运维（巡检、维修）查；好了会再发一则「✅ 恢复了」。想自己看，按「打开看板」。"$'\n'"<blockquote expandable>🔧 技术细节"$'\n'"Upptime 开单（东京 ${now}）：${te}"$'\n'"${U}</blockquote>"
+          fi
+          jq -n --arg chat "$CHAT" --arg t "$t" --arg u "$U" \
+            '{chat_id:$chat,text:$t,parse_mode:"HTML",link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:"看详情",url:$u},{text:"打开看板",web_app:{url:"https://hxh-panel.pages.dev/tg/"}}]]}}' > m.json
           if [ "$DRY" = 1 ]; then echo "TG_DRY=1：不发 Telegram，内容如下："; jq -c . m.json; exit 0; fi
-          curl -s "https://api.telegram.org/bot$BOT/sendMessage" -H 'content-type: application/json' -d @m.json | jq -c '{ok,message_id:.result.message_id,description}'
+          r=$(curl -s "https://api.telegram.org/bot$BOT/sendMessage" -H 'content-type: application/json' -d @m.json); echo "$r" | jq -c '{ok,message_id:.result.message_id,description}'
+          # TG 拒收 HTML → 去掉标签、不带 parse_mode 再送一次（不会少发）
+          if [ "$(echo "$r" | jq -r .ok)" != true ]; then jq '.text|=gsub("<[^>]+>";"")|del(.parse_mode)|.text|=gsub("&lt;";"<")|.text|=gsub("&gt;";">")|.text|=gsub("&amp;";"&")' m.json > m2.json; curl -s "https://api.telegram.org/bot$BOT/sendMessage" -H 'content-type: application/json' -d @m2.json | jq -c '{ok,message_id:.result.message_id,description}'; fi
