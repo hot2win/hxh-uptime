@@ -37,15 +37,19 @@ jobs:
             echo "$(TZ=Asia/Tokyo date '+%F %T') 门口 $g、小接口 $a、心跳 ${age} 秒"
             [ "$g" != "200" ] && [ "$a" != "200" ] && [ "$hb" = "0" ]
           }
-          down=0
+          # 12-16 第 8 项：另外数「门口」连续不通几分钟（TG webhook 自动切换的第二票 gate_dead）；门口通、D 也通就马上结束
+          down=0; gdown=0
           for i in 1 2 3 4 5; do
-            if ! one; then down=0; break; fi
-            down=$i
+            if one; then down=$((down+1)); else down=0; fi
+            if [ "$g" != "200" ]; then gdown=$((gdown+1)); else gdown=0; fi
+            [ "$down" = 0 ] && [ "$gdown" = 0 ] && break
             [ "$i" -lt 5 ] && sleep 60
           done
+          gate_dead=false; [ "$gdown" -ge 5 ] && gate_dead=true
           if [ "$down" -ge 5 ]; then dead=true; detail="连续 5 分钟门口、小接口、心跳都不通"; else dead=false; detail="D 通"; fi
+          [ "$gate_dead" = true ] && detail="$detail；D 门口连续 5 分钟不通"
           echo "投票：dead=$dead（$detail）"
-          body=$(jq -nc --argjson d $dead --arg t "$detail" --arg r "${GITHUB_RUN_ID}" '{dead:$d,minutes:5,detail:$t,run:$r}')
+          body=$(jq -nc --argjson d $dead --argjson gd $gate_dead --arg t "$detail" --arg r "${GITHUB_RUN_ID}" '{dead:$d,gate_dead:$gd,minutes:5,detail:$t,run:$r}')
           code=$(curl -s -o /tmp/v.json -w '%{http_code}' --max-time 15 -X POST -A "$UA" -H "Authorization: Bearer $VOTE" -H 'content-type: application/json' "$DWATCH_URL/vote" -d "$body" || true)
           echo "交给 F 看守：HTTP $code"
           [ "$code" = "200" ]
