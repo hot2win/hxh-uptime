@@ -33,20 +33,29 @@ jobs:
             "Relay Cloady") c="中继 Cloady";; "Video domain") c="视频网域";; "ImgBed (/tg)") c="图床 ImgBed";; "Post bot") c="审稿机器人";; "中继Waifly2") c="中继 Waifly 2 号";; "钥匙池 Agent2API 2") c="钥匙池 2 号（Agent2API）";; *) c="$n";;
           esac
           case "$T" in *degraded*) w="变慢";; *) w="坏了";; esac
+          # 12-17 站长 02:08「hxh-uptime 演练时发的 TG 标【演练】」（12-14「那些演练你要明确知道是演练」）：先问调度程式 /drill-state（D，连不上问 F），
+          # 任一个演练开着（/a2a-drill、/a2a-panel-drill、/probe-drill、Waifly 演练、rfb_drill、每月演练 drill_run／drill_now、演练换机）→ 讯息最前面加【演练】；照发，不改不发。
+          DT=""; DK=""
+          for S in https://hxh-scheduler.hxh-d.workers.dev https://hxh-scheduler.hxh-f.workers.dev; do
+            ds=$(curl -s --max-time 8 "$S/drill-state" || true)
+            if echo "$ds" | jq -e 'has("on")' >/dev/null 2>&1; then [ "$(echo "$ds" | jq -r .on)" = true ] && { DT="【演练】"; DK=$(echo "$ds" | jq -r '.kinds|join("、")'); }; break; fi
+          done
+          echo "演练状态：${DT:-没有演练}${DK:+（$DK）}"
           esc() { printf %s "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
           ce=$(esc "$c"); te=$(esc "$T"); now=$(TZ=Asia/Tokyo date '+%m-%d %H:%M')
           if [ "$KIND" = up ]; then
-            t="✅ <b>${ce} 恢复了</b>"$'\n'"📌 影响什么：现在打得开、能用了。"$'\n'"👤 要不要你做：不用你做。"$'\n'"<blockquote expandable>🔧 技术细节"$'\n'"Upptime 关单＝检测恢复正常（东京 ${now}）"$'\n'"原单：${te}"$'\n'"${U}</blockquote>"
+            t="${DT}✅ <b>${ce} 恢复了</b>"$'\n'"📌 影响什么：现在打得开、能用了。"$'\n'"👤 要不要你做：不用你做。"$'\n'"<blockquote expandable>🔧 技术细节"$'\n'"Upptime 关单＝检测恢复正常（东京 ${now}）"$'\n'"原单：${te}"$'\n'"${U}</blockquote>"
           else
             [ "$w" = 变慢 ] && imp="打得开，但很慢。" || imp="现在打不开或用不了。"
-            t="🚨 <b>${ce} ${w}</b>"$'\n'"📌 影响什么：${imp}"$'\n'"👤 要不要你做：不用你做，已交给运维（巡检、维修）查；好了会再发一则「✅ 恢复了」。想自己看，按「打开看板」。"$'\n'"<blockquote expandable>🔧 技术细节"$'\n'"Upptime 开单（东京 ${now}）：${te}"$'\n'"${U}</blockquote>"
+            t="${DT}🚨 <b>${ce} ${w}</b>"$'\n'"📌 影响什么：${imp}"$'\n'"👤 要不要你做：不用你做，已交给运维（巡检、维修）查；好了会再发一则「✅ 恢复了」。想自己看，按「打开看板」。"$'\n'"<blockquote expandable>🔧 技术细节"$'\n'"Upptime 开单（东京 ${now}）：${te}"$'\n'"${U}</blockquote>"
           fi
           jq -n --arg chat "$CHAT" --arg t "$t" --arg u "$U" \
             '{chat_id:$chat,text:$t,parse_mode:"HTML",link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:"看详情",url:$u},{text:"打开看板",web_app:{url:"https://hxh-panel.pages.dev/tg/"}}]]}}' > m.json
           # 12-16 站长「文字警报要优化。现在太乱了。」：先交给唯一出口小接口 POST /tg/notify（同一格式、同一件事 30 分钟只发一则、长网址变按钮「看全文」）；D、F 都连不上才走下面旧的直接发送
           if [ "$KIND" = up ]; then o="出了什么事：${c} 恢复了"$'\n'"影响什么：现在打得开、能用了。"$'\n'"要不要你做：不用你做。"
           else [ "$w" = 变慢 ] && imp="打得开，但很慢。" || imp="现在打不开或用不了。"; o="出了什么事：${c} ${w}"$'\n'"影响什么：${imp}"$'\n'"要不要你做：不用你做，已交给运维（巡检、维修）查；好了会再发一则「✅ 恢复了」。"; fi
-          jq -n --arg t "$o"$'\n'"详情：${U}" --arg e "uptime:${n}:${KIND}" --arg tech "Upptime（东京 ${now}）：${T}" '{text:$t, src:"hxh-uptime 状态检测", event:$e, tech:[$tech]}' > n.json
+          o="${DT}${o}"${DK:+$'\n'"（这是演练期间：${DK}）"}
+          jq -n --arg t "$o"$'\n'"详情：${U}" --arg e "${DT:+drill:}uptime:${n}:${KIND}" --arg tech "Upptime（东京 ${now}）：${T}" '{text:$t, src:"hxh-uptime 状态检测", event:$e, tech:[$tech]}' > n.json
           if [ "$DRY" = 1 ]; then echo "TG_DRY=1：不发 Telegram，内容如下："; jq -c . n.json; jq -c . m.json; exit 0; fi
           for API in https://hxh-api.hxh-d.workers.dev https://hxh-api.hxh-f.workers.dev; do
             out=$(curl -s --max-time 20 -X POST "$API/tg/notify" -H "Authorization: Bearer $HXT" -H 'content-type: application/json' -H 'x-who: hxh-uptime' -d @n.json -w '\n%{http_code}'); code=${out##*$'\n'}
