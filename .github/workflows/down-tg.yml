@@ -30,7 +30,7 @@ jobs:
           case "$n" in
             "Supabase 1") c="资料库 Supabase 1";; "Supabase 2") c="资料库 Supabase 2";; Blog) c="博客正式站";; OpenList) c="OpenList 网盘";;
             "Relay Vercel") c="中继 Vercel";; "Relay Supabase 1") c="中继 Supabase 1";; "Relay Supabase 2") c="中继 Supabase 2";; "Relay CF C") c="中继 CF C";;
-            "Relay Cloady") c="中继 Cloady";; "Video domain") c="视频网域";; "ImgBed (/tg)") c="图床 ImgBed";; "Post bot") c="审稿机器人";; *) c="$n";;
+            "Relay Cloady") c="中继 Cloady";; "Video domain") c="视频网域";; "ImgBed (/tg)") c="图床 ImgBed";; "Post bot") c="审稿机器人";; "中继Waifly2") c="中继 Waifly 2 号";; "钥匙池 Agent2API 2") c="钥匙池 2 号（Agent2API）";; *) c="$n";;
           esac
           case "$T" in *degraded*) w="变慢";; *) w="坏了";; esac
           esc() { printf %s "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
