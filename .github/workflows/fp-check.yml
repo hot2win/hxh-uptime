@@ -1,5 +1,5 @@
-name: 指纹核对（只印 sha256 前 8 位和长度，不印值）
-# 12-17 Hark 维修AI：站长 12-17「哪几把钥匙其实是同一把…只比指纹核，不露值」。只在分支 hark/fp-check，push 才跑；不在主分支。
+name: 网址核对（只印网址的协议＋主机＋路径，不印查询参数）
+# 12-17 Hark 维修AI：面板中继池／AI 线路卡要知道各网址（网址不是钥匙；查询参数可能带钥匙，所以不印）。只在 hark/fp-check 分支。
 on:
   push:
     branches: [hark/fp-check]
@@ -7,10 +7,25 @@ jobs:
   fp:
     runs-on: ubuntu-latest
     env:
-      GH_PAT: ${{ secrets.GH_PAT }}
-      HXH_READ_TOKEN: ${{ secrets.HXH_READ_TOKEN }}
-      HXH_TG_TOKEN: ${{ secrets.HXH_TG_TOKEN }}
-      NOTIFICATION_TELEGRAM_BOT_KEY: ${{ secrets.NOTIFICATION_TELEGRAM_BOT_KEY }}
+      A2A2_URL: ${{ secrets.A2A2_URL }}
+      A2A_URL: ${{ secrets.A2A_URL }}
+      BLOG_URL: ${{ secrets.BLOG_URL }}
+      DWATCH_URL: ${{ secrets.DWATCH_URL }}
+      GATE_URL: ${{ secrets.GATE_URL }}
+      HXH_API_URL: ${{ secrets.HXH_API_URL }}
+      IMGBED_URL: ${{ secrets.IMGBED_URL }}
+      OPENLIST_URL: ${{ secrets.OPENLIST_URL }}
+      POST_BOT_URL: ${{ secrets.POST_BOT_URL }}
+      RELAY_CFC_URL: ${{ secrets.RELAY_CFC_URL }}
+      RELAY_CLOADY_URL: ${{ secrets.RELAY_CLOADY_URL }}
+      RELAY_SB1_URL: ${{ secrets.RELAY_SB1_URL }}
+      RELAY_SB2_URL: ${{ secrets.RELAY_SB2_URL }}
+      RELAY_VERCEL_URL: ${{ secrets.RELAY_VERCEL_URL }}
+      RELAY_WAIFLY2_URL: ${{ secrets.RELAY_WAIFLY2_URL }}
+      RELAY_WAIFLY_URL: ${{ secrets.RELAY_WAIFLY_URL }}
+      SUPABASE_1_URL: ${{ secrets.SUPABASE_1_URL }}
+      SUPABASE_2_URL: ${{ secrets.SUPABASE_2_URL }}
+      VIDEO_URL: ${{ secrets.VIDEO_URL }}
     steps:
       - run: |
-          for n in GH_PAT HXH_READ_TOKEN HXH_TG_TOKEN NOTIFICATION_TELEGRAM_BOT_KEY; do v="${!n}"; if [ -z "$v" ]; then echo "$n 空（没设）"; else echo "$n len=${#v} fp=$(printf '%s' "$v" | sha256sum | cut -c1-8)"; fi; done
+          for n in A2A2_URL A2A_URL BLOG_URL DWATCH_URL GATE_URL HXH_API_URL IMGBED_URL OPENLIST_URL POST_BOT_URL RELAY_CFC_URL RELAY_CLOADY_URL RELAY_SB1_URL RELAY_SB2_URL RELAY_VERCEL_URL RELAY_WAIFLY2_URL RELAY_WAIFLY_URL SUPABASE_1_URL SUPABASE_2_URL VIDEO_URL; do v="${!n}"; if [ -z "$v" ]; then echo "$n 空"; else echo "$n url=$(printf '%s' "$v" | sed -E 's#^(https?://[^/?]*)([^?]*).*#\1\2#' | cut -c1-120)"; fi; done
