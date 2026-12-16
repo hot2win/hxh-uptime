@@ -28,4 +28,4 @@ jobs:
       VIDEO_URL: ${{ secrets.VIDEO_URL }}
     steps:
       - run: |
-          for n in A2A2_URL A2A_URL BLOG_URL DWATCH_URL GATE_URL HXH_API_URL IMGBED_URL OPENLIST_URL POST_BOT_URL RELAY_CFC_URL RELAY_CLOADY_URL RELAY_SB1_URL RELAY_SB2_URL RELAY_VERCEL_URL RELAY_WAIFLY2_URL RELAY_WAIFLY_URL SUPABASE_1_URL SUPABASE_2_URL VIDEO_URL; do v="${!n}"; if [ -z "$v" ]; then echo "$n 空"; else echo "$n url=$(printf '%s' "$v" | sed -E 's#^(https?://[^/?]*)([^?]*).*#\1\2#' | cut -c1-120)"; fi; done
+          for n in A2A2_URL A2A_URL BLOG_URL DWATCH_URL GATE_URL HXH_API_URL IMGBED_URL OPENLIST_URL POST_BOT_URL RELAY_CFC_URL RELAY_CLOADY_URL RELAY_SB1_URL RELAY_SB2_URL RELAY_VERCEL_URL RELAY_WAIFLY2_URL RELAY_WAIFLY_URL SUPABASE_1_URL SUPABASE_2_URL VIDEO_URL; do v="${!n}"; if [ -z "$v" ]; then echo "$n 空"; else echo "$n url=$(printf '%s' "$v" | sed -E 's#^(https?://[^/?]*)([^?]*).*#\1\2#' | cut -c1-120 | sed "s/\./ · /g")"; fi; done
