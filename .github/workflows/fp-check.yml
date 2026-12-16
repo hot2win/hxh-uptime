@@ -1,0 +1,16 @@
+name: 指纹核对（只印 sha256 前 8 位和长度，不印值）
+# 12-17 Hark 维修AI：站长 12-17「哪几把钥匙其实是同一把…只比指纹核，不露值」。只在分支 hark/fp-check，push 才跑；不在主分支。
+on:
+  push:
+    branches: [hark/fp-check]
+jobs:
+  fp:
+    runs-on: ubuntu-latest
+    env:
+      GH_PAT: ${{ secrets.GH_PAT }}
+      HXH_READ_TOKEN: ${{ secrets.HXH_READ_TOKEN }}
+      HXH_TG_TOKEN: ${{ secrets.HXH_TG_TOKEN }}
+      NOTIFICATION_TELEGRAM_BOT_KEY: ${{ secrets.NOTIFICATION_TELEGRAM_BOT_KEY }}
+    steps:
+      - run: |
+          for n in GH_PAT HXH_READ_TOKEN HXH_TG_TOKEN NOTIFICATION_TELEGRAM_BOT_KEY; do v="${!n}"; if [ -z "$v" ]; then echo "$n 空（没设）"; else echo "$n len=${#v} fp=$(printf '%s' "$v" | sha256sum | cut -c1-8)"; fi; done
