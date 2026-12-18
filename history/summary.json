@@ -230,16 +230,16 @@
     "dailyMinutesDown": {}
   },
   {
-    "name": "中继 dawn-sky（主力）",
+    "name": "中继 钥匙池主力（relay）",
     "url": "$RELAY_WAIFLY_URL/health",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "relay-waifly",
     "status": "up",
-    "uptime": "88.08%",
-    "uptimeDay": "0.02%",
+    "uptime": "88.09%",
+    "uptimeDay": "0.28%",
     "uptimeWeek": "84.13%",
-    "uptimeMonth": "88.08%",
-    "uptimeYear": "88.08%",
+    "uptimeMonth": "88.09%",
+    "uptimeYear": "88.09%",
     "time": 1391,
     "timeDay": 1396,
     "timeWeek": 1605,
@@ -251,13 +251,13 @@
     }
   },
   {
-    "name": "钥匙池主力 dawn-sky",
+    "name": "钥匙池主力（key）",
     "url": "$A2A_URL/health",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "agent2api",
     "status": "up",
     "uptime": "87.81%",
-    "uptimeDay": "0.02%",
+    "uptimeDay": "0.27%",
     "uptimeWeek": "84.13%",
     "uptimeMonth": "87.81%",
     "uptimeYear": "87.81%",
@@ -272,7 +272,7 @@
     }
   },
   {
-    "name": "中继 Waifly 2 号（只中继）",
+    "name": "中继 只跑中继那台（relay3）",
     "url": "$RELAY_WAIFLY2_URL/health",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "relay-waifly2",
@@ -293,7 +293,7 @@
     }
   },
   {
-    "name": "钥匙池后备 Waifly 1 号",
+    "name": "钥匙池后备（key2）",
     "url": "$A2A2_URL/health",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "agent2api-2",
