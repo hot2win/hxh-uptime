@@ -72,16 +72,16 @@ sites:
   - name: Post bot
     slug: post-bot
     url: $POST_BOT_URL/health
-  - name: 中继 dawn-sky（主力）
+  - name: 中继 钥匙池主力（relay）
     slug: relay-waifly
     url: $RELAY_WAIFLY_URL/health
-  - name: 钥匙池主力 dawn-sky
+  - name: 钥匙池主力（key）
     slug: agent2api
     url: $A2A_URL/health
-  - name: 中继 Waifly 2 号（只中继）
+  - name: 中继 只跑中继那台（relay3）
     slug: relay-waifly2
     url: $RELAY_WAIFLY2_URL/health
-  - name: 钥匙池后备 Waifly 1 号
+  - name: 钥匙池后备（key2）
     slug: agent2api-2
     url: $A2A2_URL/health
   - name: n8n 门口
