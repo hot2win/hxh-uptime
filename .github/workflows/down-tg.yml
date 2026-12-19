@@ -56,6 +56,23 @@ jobs:
           else [ "$w" = 变慢 ] && imp="打得开，但很慢。" || imp="现在打不开或用不了。"; o="出了什么事：${c} ${w}"$'\n'"影响什么：${imp}"$'\n'"要不要你做：不用你做，已交给运维（巡检、维修）查；好了会再发一则「✅ 恢复了」。"; fi
           o="${DT}${o}"${DK:+$'\n'"（这是演练期间：${DK}）"}
           jq -n --arg t "$o"$'\n'"详情：${U}" --arg e "${DT:+drill:}uptime:${n}:${KIND}" --arg tech "Upptime（东京 ${now}）：${T}" '{text:$t, src:"hxh-uptime 状态检测", event:$e, tech:[$tech]}' > n.json
+          # 12-19 运维岗 #12：「D 挂了 F 顶」演练（d-drill 真停 D 的门口、小接口）期间，这两样的「坏了／恢复了」是演练自己造成的 →
+          #   只写维修纪录、不发 TG（整件事只有 d-drill 的「开始」「结果」两则；12-19 演练实测多发 728～731）。
+          #   判断：F 的看守 /leader 带 drill（看守演练设定生效中，最多 40 分钟，演完马上清）。别的服务、或看守没有演练设定 → 照发，真出事不会被拿掉。
+          #   不经 /tg/notify 标 step：小接口会把「这个来源还没开始过」的 step 当开始照发，所以直接 POST /repairs。
+          case "$n" in "n8n 门口"|"hxh 小接口")
+            DWD=$(curl -s --max-time 8 https://hxh-dwatch.hxh-f.workers.dev/leader | jq -r '.drill // empty' 2>/dev/null || true)
+            if [ -n "$DWD" ]; then
+              echo "看守演练设定生效中（$DWD）：$c $KIND 只写维修纪录、不发 TG"
+              jq -n --arg r "【演练】只记维修纪录、不发 TG（D 挂了 F 顶演练期间，工作流自己发开始／结果）：$o"$'\n'"详情：${U}" '{who:"hxh-uptime 状态检测", content:"TG 通知（演练期间只记纪录）", result:$r}' > r.json
+              [ "$DRY" = 1 ] && { jq -c . r.json; exit 0; }
+              for API in https://hxh-api.hxh-d.workers.dev https://hxh-api.hxh-f.workers.dev; do
+                code=$(curl -s -o rr.json --max-time 20 -X POST "$API/repairs" -H "Authorization: Bearer $HXT" -H 'content-type: application/json' -H 'x-who: hxh-uptime' -d @r.json -w '%{http_code}')
+                [ "$code" = 201 ] && { echo "维修纪录 #$(jq -r .id rr.json)（$API）"; exit 0; }
+              done
+              echo "维修纪录 D、F 都写不进去：照发 TG（不会少发）"
+            fi;;
+          esac
           if [ "$DRY" = 1 ]; then echo "TG_DRY=1：不发 Telegram，内容如下："; jq -c . n.json; jq -c . m.json; exit 0; fi
           for API in https://hxh-api.hxh-d.workers.dev https://hxh-api.hxh-f.workers.dev; do
             out=$(curl -s --max-time 20 -X POST "$API/tg/notify" -H "Authorization: Bearer $HXT" -H 'content-type: application/json' -H 'x-who: hxh-uptime' -d @n.json -w '\n%{http_code}'); code=${out##*$'\n'}
