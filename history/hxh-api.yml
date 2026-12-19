@@ -1,7 +1,7 @@
 url: $HXH_API_URL/health
-status: up
-code: 200
-responseTime: 77
-lastUpdated: 2026-12-19T00:31:43.006Z
+status: down
+code: 404
+responseTime: 38
+lastUpdated: 2026-12-19T00:42:08.371Z
 startTime: 2026-12-12T21:08:59.679Z
 generator: Upptime <https://github.com/upptime/upptime>
