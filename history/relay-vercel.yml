@@ -1,7 +1,7 @@
 url: $RELAY_VERCEL_URL/health
 status: up
 code: 200
-responseTime: 1594
-lastUpdated: 2026-12-25T23:28:32.645Z
+responseTime: 1253
+lastUpdated: 2026-12-26T23:24:42.091Z
 startTime: 2026-12-08T20:00:16.238Z
 generator: Upptime <https://github.com/upptime/upptime>
