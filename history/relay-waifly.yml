@@ -1,7 +1,7 @@
 url: $RELAY_WAIFLY_URL/health
-status: up
-code: 200
-responseTime: 612
-lastUpdated: 2026-12-29T23:27:34.534Z
+status: down
+code: 530
+responseTime: 41
+lastUpdated: 2026-12-30T03:16:42.593Z
 startTime: 2026-12-09T11:00:16.184Z
 generator: Upptime <https://github.com/upptime/upptime>
