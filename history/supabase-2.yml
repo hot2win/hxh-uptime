@@ -1,7 +1,7 @@
 url: $SUPABASE_2_URL/rest/v1/rpc/keepalive
 status: up
 code: 200
-responseTime: 681
-lastUpdated: 2026-12-29T23:27:29.771Z
+responseTime: 959
+lastUpdated: 2026-12-30T23:28:39.340Z
 startTime: 2026-12-08T18:47:19.663Z
 generator: Upptime <https://github.com/upptime/upptime>
