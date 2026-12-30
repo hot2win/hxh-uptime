@@ -1,7 +1,7 @@
 url: $GATE_URL/healthz
-status: up
-code: 200
-responseTime: 597
-lastUpdated: 2026-12-29T23:27:36.767Z
+status: down
+code: 503
+responseTime: 720
+lastUpdated: 2026-12-30T06:36:50.150Z
 startTime: 2026-12-12T21:08:58.806Z
 generator: Upptime <https://github.com/upptime/upptime>
