@@ -322,20 +322,20 @@
     "url": "$GATE_URL/healthz",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "n8n-gate",
-    "status": "down",
-    "uptime": "99.78%",
-    "uptimeDay": "99.98%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.78%",
-    "uptimeYear": "99.78%",
-    "time": 1707,
-    "timeDay": 659,
-    "timeWeek": 750,
-    "timeMonth": 1707,
-    "timeYear": 1707,
+    "status": "up",
+    "uptime": "99.76%",
+    "uptimeDay": "99.67%",
+    "uptimeWeek": "99.95%",
+    "uptimeMonth": "99.76%",
+    "uptimeYear": "99.76%",
+    "time": 1687,
+    "timeDay": 739,
+    "timeWeek": 767,
+    "timeMonth": 1687,
+    "timeYear": 1687,
     "dailyMinutesDown": {
       "2026-12-22": 56,
-      "2026-12-30": 0
+      "2026-12-30": 5
     }
   },
   {
