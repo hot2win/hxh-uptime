@@ -6,7 +6,7 @@
 # Your changes will be overwritten when the Upptime template updates (by default, weekly)
 # Instead, change .upptimerc.yml configuration and the workflows will be generated accordingly.
 #
-# 🔼 Upptime @v1.46.5
+# 🔼 Upptime @v1.46.6
 # GitHub-powered open-source uptime monitor and status page by Anand Chowdhary
 
 # * Source: https://github.com/upptime/upptime
@@ -49,13 +49,13 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Update template
-        uses: upptime/uptime-monitor@v1.46.5
+        uses: upptime/uptime-monitor@v1.46.6
         with:
           command: "update-template"
         env:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Update response time
-        uses: upptime/uptime-monitor@v1.46.5
+        uses: upptime/uptime-monitor@v1.46.6
         with:
           command: "response-time"
         env:
@@ -63,7 +63,7 @@ jobs:
           # Configure the secret allowlist in .upptimerc.yml; do not edit this workflow directly.
           SECRETS_CONTEXT: '{"SUPABASE_1_URL":${{ toJson(secrets.SUPABASE_1_URL) }},"SUPABASE_1_KEY":${{ toJson(secrets.SUPABASE_1_KEY) }},"SUPABASE_2_URL":${{ toJson(secrets.SUPABASE_2_URL) }},"SUPABASE_2_KEY":${{ toJson(secrets.SUPABASE_2_KEY) }},"BLOG_URL":${{ toJson(secrets.BLOG_URL) }},"OPENLIST_URL":${{ toJson(secrets.OPENLIST_URL) }},"RELAY_VERCEL_URL":${{ toJson(secrets.RELAY_VERCEL_URL) }},"RELAY_SB1_URL":${{ toJson(secrets.RELAY_SB1_URL) }},"RELAY_SB2_URL":${{ toJson(secrets.RELAY_SB2_URL) }},"RELAY_CFC_URL":${{ toJson(secrets.RELAY_CFC_URL) }},"RELAY_CLOADY_URL":${{ toJson(secrets.RELAY_CLOADY_URL) }},"VIDEO_URL":${{ toJson(secrets.VIDEO_URL) }},"IMGBED_URL":${{ toJson(secrets.IMGBED_URL) }},"POST_BOT_URL":${{ toJson(secrets.POST_BOT_URL) }},"RELAY_WAIFLY_URL":${{ toJson(secrets.RELAY_WAIFLY_URL) }},"A2A_URL":${{ toJson(secrets.A2A_URL) }},"RELAY_WAIFLY2_URL":${{ toJson(secrets.RELAY_WAIFLY2_URL) }},"A2A2_URL":${{ toJson(secrets.A2A2_URL) }},"GATE_URL":${{ toJson(secrets.GATE_URL) }},"HXH_API_URL":${{ toJson(secrets.HXH_API_URL) }}}'
       - name: Update summary in README
-        uses: upptime/uptime-monitor@v1.46.5
+        uses: upptime/uptime-monitor@v1.46.6
         with:
           command: "readme"
         env:
@@ -82,13 +82,13 @@ jobs:
           node-version: "20"
       - name: Generate graphs directly if dispatch fails
         if: steps.dispatch_graphs.outcome == 'failure'
-        uses: upptime/uptime-monitor@v1.46.5
+        uses: upptime/uptime-monitor@v1.46.6
         with:
           command: "graphs"
         env:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Generate site
-        uses: upptime/uptime-monitor@v1.46.5
+        uses: upptime/uptime-monitor@v1.46.6
         with:
           command: "site"
         env:
